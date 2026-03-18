@@ -81,13 +81,16 @@ public class FlexibleConstructorBody {
 
     void main() {
         var car = new Car(4.6d, 4);
-        IO.println("Car is about " + car.length() + " meters long and has " + car.wheels() + " wheels.");
+        IO.println("Car is about " + car.length() +
+                " meters long and has " + car.wheels() + " wheels.");
 
         var moto1 = new Moto(3, 2);
-        IO.println("Moto 1 is about " + moto1.length() + " meters long and has " + moto1.wheels() + " wheels.");
+        IO.println("Moto 1 is about " + moto1.length() +
+                " meters long and has " + moto1.wheels() + " wheels.");
 
         var moto2 = new Moto(2.1d, 2);
-        IO.println("Moto 2 is about " + moto2.length() + " meters long and has " + moto2.wheels() + " wheels.");
+        IO.println("Moto 2 is about " + moto2.length() +
+                " meters long and has " + moto2.wheels() + " wheels.");
 
         IO.println("Bike is " + Bike.MOUNTAIN.weight() + " kg heavy.");
     }
