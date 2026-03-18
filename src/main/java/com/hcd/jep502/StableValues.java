@@ -58,14 +58,19 @@ public class StableValues {
         var latch = new CountDownLatch(1);
         try (ExecutorService exec = Executors.newVirtualThreadPerTaskExecutor()) {
             Future<?> result1 = exec.submit(new Task(latch,
-                    () -> IO.println("Task1 - Id: " + user.id())));
+                    () -> IO.println("Task1 - Id: " + user.id() + " at " + System.currentTimeMillis())));
+
             Future<?> result2 = exec.submit(new Task(latch,
-                    () -> IO.println("Task2 - Id: " + user.id())));
+                    () -> IO.println("Task2 - Id: " + user.id() + " at " + System.currentTimeMillis())));
+
+            Future<?> result3 = exec.submit(new Task(latch,
+                    () -> IO.println("Task3 - Id: " + user.id() + " at " + System.currentTimeMillis())));
 
             latch.countDown();
 
             result1.get();
             result2.get();
+            result3.get();
         } catch (ExecutionException | InterruptedException e) {
             throw new RuntimeException(e);
         }
